@@ -1518,7 +1518,38 @@ if ("serviceWorker" in navigator) {
 
 }
 
-</script>
+// PARTAGER LE SITE
+async function shareWebsite() {
+    const siteLink = "https://bertinmoke265-ship-it.github.io/bertin-gaming/";
+
+    if (navigator.share) {
+        try {
+            await navigator.share({
+                title: "BERTIN GAMING NEWS",
+                text: "Découvre BERTIN GAMING NEWS !",
+                url: siteLink
+            });
+        } catch (error) {
+            console.log("Partage annulé");
+        }
+    } else {
+        copyWebsiteLink();
+    }
+}
+
+// COPIER LE LIEN
+async function copyWebsiteLink() {
+    const siteLink = "https://bertinmoke265-ship-it.github.io/bertin-gaming/";
+
+    try {
+        await navigator.clipboard.writeText(siteLink);
+        document.getElementById("shareMessage").textContent =
+            "✅ Lien copié ! Tu peux maintenant le partager.";
+    } catch (error) {
+        document.getElementById("shareMessage").textContent =
+            "Copie manuelle : " + siteLink;
+    }
+}</script>
 
 </body>
 </html>
