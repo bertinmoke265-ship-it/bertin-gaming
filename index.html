@@ -4,1552 +4,1237 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090b16">
-<meta name="description" content="BERTIN GAMING NEWS : actualités gaming, jeux PSP, GTA, Naruto et eFootball.">
-
+<meta name="description" content="BERTIN GAMING NEWS : actualités gaming, jeux, astuces et nouveautés GTA, Naruto, PSP et eFootball.">
+<link rel="manifest" href="manifest.json">
 <title>BERTIN GAMING NEWS</title>
 
 <style>
-
 :root {
-    --bg: #080b18;
-    --panel: #131a30;
-    --panel2: #1b2340;
-    --text: #f4f6ff;
-    --muted: #aab2cc;
-    --cyan: #20e5ff;
-    --purple: #a855f7;
-    --line: #293553;
-    --green: #64f0b2;
-    --size: 16px;
+--bg:#080b18;
+--panel:#131a30;
+--panel2:#1b2340;
+--cyan:#20e5ff;
+--purple:#a855f7;
+--green:#64f0b2;
+--text:#f4f7ff;
+--muted:#aab4d0;
+--line:#293454;
 }
 
 * {
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
+box-sizing:border-box;
+scroll-behavior:smooth;
 }
 
 body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: var(--size);
-    line-height: 1.6;
-    padding-bottom: 90px;
-}
-
-[hidden] {
-    display: none !important;
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:Arial,sans-serif;
+line-height:1.55;
 }
 
 a {
-    text-decoration: none;
-    color: inherit;
+color:inherit;
+text-decoration:none;
 }
 
-button, input, select {
-    font: inherit;
+button,input,select {
+font:inherit;
 }
-
-.wrap {
-    width: min(1150px, 92%);
-    margin: auto;
-}
-
-/* EN-TETE */
 
 header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    width: 100%;
-    background: #090b16;
-    border-bottom: 1px solid var(--line);
+position:sticky;
+top:0;
+z-index:20;
+background:#090b16ed;
+border-bottom:1px solid var(--line);
 }
 
 .top {
-    min-height: 75px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    padding: 12px 0;
+max-width:1150px;
+margin:auto;
+padding:13px 18px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px;
 }
 
-.brand {
-    font-weight: 1000;
-    font-size: 1.35rem;
-    letter-spacing: 1px;
-    color: white;
-    white-space: nowrap;
+.logo {
+font-weight:900;
+letter-spacing:1px;
+font-size:19px;
 }
 
-.brand b {
-    color: var(--cyan);
+.logo span {
+color:var(--cyan);
 }
 
 nav {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    flex-wrap: wrap;
-    font-size: .9rem;
-    color: var(--muted);
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+}
+
+nav a {
+font-size:13px;
+color:var(--muted);
 }
 
 nav a:hover {
-    color: var(--cyan);
+color:var(--cyan);
 }
 
-/* BOUTONS */
-
-.btn {
-    display: inline-block;
-    padding: 12px 17px;
-    background: linear-gradient(100deg, var(--cyan), var(--purple));
-    color: #080b18;
-    font-weight: 900;
-    border-radius: 10px;
-    border: 0;
-    cursor: pointer;
-    text-align: center;
+main {
+max-width:1150px;
+margin:auto;
+padding:22px 18px 90px;
 }
-
-.btn.secondary {
-    background: transparent;
-    color: var(--text);
-    border: 1px solid var(--line);
-}
-
-.actions {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-top: 20px;
-}
-
-/* ACCUEIL */
 
 .hero {
-    padding: 35px 0;
+padding:42px 24px;
+border:1px solid #263858;
+border-radius:22px;
+background:radial-gradient(circle at 85% 15%,#5b21b655,transparent 35%),linear-gradient(135deg,#111a35,#090d1d);
+text-align:center;
 }
 
-.hero-title {
-    font-size: clamp(2.8rem, 10vw, 6.5rem);
-    font-weight: 1000;
-    line-height: .95;
-    letter-spacing: -3px;
-    margin: 12px 0;
-    background: linear-gradient(
-        90deg,
-        #ff352e,
-        #ffb51b,
-        #20e5ff,
-        #28dc75,
-        #b04cff
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+.eyebrow,.tag {
+color:var(--green);
+font-size:11px;
+font-weight:bold;
+letter-spacing:1.5px;
 }
 
-.eyebrow {
-    color: var(--cyan);
-    font-size: .78rem;
-    font-weight: 900;
-    letter-spacing: 2px;
-    text-transform: uppercase;
+h1 {
+font-size:clamp(34px,7vw,64px);
+line-height:1.05;
+margin:12px 0;
+background:linear-gradient(90deg,var(--cyan),#fff,var(--purple));
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
 }
 
 .hero p {
-    color: var(--muted);
-    max-width: 700px;
+max-width:650px;
+margin:12px auto;
+color:var(--muted);
 }
 
-/* BANNIERE GTA IV */
-
-.gta-banner {
-    position: relative;
-    overflow: hidden;
-    min-height: 250px;
-    border-radius: 20px;
-    padding: 25px;
-    margin: 15px 0 35px;
-    border: 1px solid #8d5c3d;
-    background:
-        radial-gradient(circle at 80% 20%, #b64d21 0, transparent 35%),
-        linear-gradient(120deg, #10111d, #392019, #090b16);
-    display: flex;
-    align-items: center;
+.actions {
+display:flex;
+gap:10px;
+justify-content:center;
+flex-wrap:wrap;
+margin-top:20px;
 }
 
-.gta-banner:after {
-    content: "GTA IV";
-    position: absolute;
-    right: -10px;
-    bottom: -35px;
-    font-size: clamp(5rem, 17vw, 12rem);
-    font-weight: 1000;
-    color: #ffffff12;
-    transform: rotate(-8deg);
-    pointer-events: none;
+.btn {
+display:inline-flex;
+align-items:center;
+justify-content:center;
+padding:11px 17px;
+border:0;
+border-radius:10px;
+background:var(--cyan);
+color:#06101b;
+font-weight:bold;
+cursor:pointer;
 }
 
-.gta-banner-content {
-    position: relative;
-    z-index: 2;
-    max-width: 600px;
+.btn.secondary {
+background:var(--panel2);
+color:var(--text);
+border:1px solid #35466c;
 }
 
-.gta-banner h2 {
-    font-size: clamp(2rem, 7vw, 4rem);
-    margin: 5px 0;
-    color: white;
+.btn.purple {
+background:var(--purple);
+color:white;
 }
 
-.gta-banner p {
-    color: #e0d7d2;
-}
-
-/* SECTIONS */
-
-section {
-    margin: 35px 0;
+.section {
+margin-top:42px;
+scroll-margin-top:85px;
 }
 
 .section-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-    gap: 15px;
-    margin-bottom: 18px;
+display:flex;
+align-items:end;
+justify-content:space-between;
+gap:12px;
+margin-bottom:17px;
 }
 
-.section-head h2 {
-    margin: 5px 0;
-    font-size: 1.65rem;
+h2 {
+font-size:26px;
+margin:0;
 }
 
 .muted {
-    color: var(--muted);
+color:var(--muted);
+font-size:13px;
 }
 
-/* CARTES ACTUALITES */
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
+.banner {
+min-height:210px;
+border-radius:18px;
+padding:28px;
+display:flex;
+align-items:center;
+background:linear-gradient(90deg,#080b18f5,#080b18a8),url('https://images.unsplash.com/photo-1603481546238-487240415921?auto=format&fit=crop&w=1500&q=85') center/cover;
+border:1px solid #35466c;
 }
 
-.card, .game, .box, .plan {
-    background: linear-gradient(145deg, var(--panel2), var(--panel));
-    border: 1px solid var(--line);
-    border-radius: 15px;
-    overflow: hidden;
+.banner h2 {
+font-size:clamp(27px,5vw,42px);
+max-width:550px;
 }
 
-.card:hover, .game:hover {
-    border-color: var(--cyan);
-    transform: translateY(-3px);
+.toolbar {
+display:flex;
+gap:9px;
+flex-wrap:wrap;
+margin:12px 0;
 }
 
-.card, .game {
-    transition: .2s;
+input,select {
+background:var(--panel);
+color:var(--text);
+border:1px solid var(--line);
+border-radius:9px;
+padding:11px;
+min-width:0;
 }
 
-.visual {
-    height: 115px;
-    display: grid;
-    place-items: center;
-    font-size: 3rem;
-    background: radial-gradient(circle at 70% 20%, #48377a, #101a32 70%);
+input {
+flex:1;
+min-width:190px;
 }
 
-.content {
-    padding: 16px;
-}
-
-.tag {
-    color: var(--cyan);
-    font-size: .72rem;
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-.content h3 {
-    margin: 8px 0;
-}
-
-.content p, .game p {
-    color: var(--muted);
-    font-size: .88rem;
-}
-
-.read {
-    display: inline-block;
-    margin-top: 10px;
-    color: var(--cyan);
-    font-weight: 800;
-    font-size: .88rem;
-}
-
-/* RECHERCHE */
-
-.tools {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin: 15px 0 20px;
-}
-
-.tools input {
-    flex: 1;
-    min-width: 180px;
-    padding: 12px;
-    border-radius: 10px;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    color: var(--text);
+.chips {
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+margin:12px 0;
 }
 
 .chip {
-    padding: 9px 13px;
-    border-radius: 30px;
-    border: 1px solid var(--line);
-    background: var(--panel);
-    color: var(--muted);
-    cursor: pointer;
+background:var(--panel2);
+color:var(--muted);
+border:1px solid var(--line);
+padding:7px 12px;
+border-radius:30px;
+cursor:pointer;
+font-size:12px;
 }
 
 .chip.active {
-    border-color: var(--cyan);
-    color: var(--cyan);
+background:var(--cyan);
+color:#06101b;
 }
 
-/* BIBLIOTHEQUE */
+.grid {
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:14px;
+}
+
+.card,.box {
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:15px;
+overflow:hidden;
+}
+
+.visual {
+height:105px;
+display:grid;
+place-items:center;
+font-size:48px;
+background:linear-gradient(135deg,#18294c,#29164a);
+}
+
+.content {
+padding:15px;
+}
+
+.content h3 {
+margin:7px 0;
+font-size:18px;
+}
+
+.content p {
+color:var(--muted);
+font-size:13px;
+margin:7px 0 13px;
+}
+
+.read {
+color:var(--cyan);
+font-size:13px;
+font-weight:bold;
+}
 
 .games {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:12px;
 }
 
 .game {
-    padding: 17px;
+padding:16px;
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:13px;
 }
 
-.game .emoji {
-    font-size: 2.3rem;
+.game b {
+display:block;
+margin-bottom:5px;
 }
 
-.game h3 {
-    margin: 5px 0;
+.game small {
+color:var(--muted);
 }
 
-/* CATEGORIES */
-
-.categories {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
+.catgrid {
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:11px;
 }
 
 .cat {
-    padding: 15px;
-    border: 1px solid var(--line);
-    background: var(--panel);
-    border-radius: 12px;
-    font-weight: 800;
+padding:18px;
+background:var(--panel2);
+border-radius:12px;
+text-align:center;
+border:1px solid var(--line);
 }
 
 .cat span {
-    display: block;
-    font-size: 1.5rem;
+display:block;
+font-size:25px;
 }
-
-.cat small {
-    display: block;
-    color: var(--muted);
-    font-weight: 400;
-}
-
-/* PREMIUM */
 
 .plans {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:13px;
 }
 
 .plan {
-    padding: 20px;
-}
-
-.plan.featured {
-    border-color: var(--cyan);
+padding:20px;
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:15px;
 }
 
 .price {
-    font-size: 2rem;
-    font-weight: 1000;
+font-size:27px;
+color:var(--green);
+font-weight:bold;
 }
-
-.plan ul {
-    color: var(--muted);
-    padding-left: 20px;
-    min-height: 120px;
-}
-
-.plan .btn {
-    width: 100%;
-}
-
-/* PROFIL ET PARAMETRES */
 
 .box {
-    padding: 20px;
+padding:19px;
 }
 
-.setting {
-    padding: 14px 0;
-    border-bottom: 1px solid var(--line);
+.two {
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:14px;
 }
-
-.setting:last-child {
-    border: 0;
-}
-
-.setting label {
-    display: block;
-    font-weight: 800;
-    margin-bottom: 8px;
-}
-
-.setting input, .setting select {
-    width: 100%;
-    padding: 12px;
-    background: var(--bg);
-    color: var(--text);
-    border: 1px solid var(--line);
-    border-radius: 9px;
-}
-
-.color-options {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-.color-btn {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    border: 3px solid white;
-    cursor: pointer;
-}
-
-.notice {
-    padding: 16px;
-    background: var(--panel);
-    border: 1px dashed var(--purple);
-    border-radius: 12px;
-    color: var(--muted);
-    margin: 20px 0;
-}
-
-/* CONTACT */
-
-.contact {
-    padding: 22px;
-    border-radius: 16px;
-    background: linear-gradient(120deg, #102b35, #28183d);
-    border: 1px solid #31536a;
-}
-
-/* PIED DE PAGE */
 
 footer {
-    border-top: 1px solid var(--line);
-    padding: 25px 0;
-    color: var(--muted);
-    font-size: .85rem;
-    margin-top: 40px;
+text-align:center;
+padding:28px 15px;
+color:var(--muted);
+border-top:1px solid var(--line);
+font-size:12px;
 }
 
-/* NAVIGATION BASSE */
-
-.bottom-nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    z-index: 200;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    background: #090d1df5;
-    border-top: 1px solid var(--line);
-    padding: 9px 4px calc(9px + env(safe-area-inset-bottom));
-    backdrop-filter: blur(12px);
+.bottom {
+display:none;
 }
 
-.bottom-nav a {
-    flex: 1;
-    text-align: center;
-    font-size: .68rem;
-    color: var(--muted);
-    min-width: 0;
+#shareMessage {
+min-height:20px;
+text-align:center;
 }
-
-.bottom-nav span {
-    display: block;
-    font-size: 1.35rem;
-}
-
-.bottom-nav a.active {
-    color: var(--cyan);
-    font-weight: 900;
-}
-
-/* WHATSAPP */
 
 .whatsapp {
-    position: fixed;
-    right: 15px;
-    bottom: 90px;
-    z-index: 150;
-    background: #20c96b;
-    color: #062414;
-    padding: 11px 15px;
-    border-radius: 40px;
-    font-weight: 900;
-    box-shadow: 0 5px 20px #0008;
+position:fixed;
+right:16px;
+bottom:78px;
+background:#20c96b;
+color:#04180b;
+padding:12px 15px;
+border-radius:40px;
+font-weight:bold;
+z-index:25;
 }
 
-/* RESPONSIVE */
-
-@media(max-width:760px) {
-
-    .top {
-        min-height: 65px;
-        justify-content: center;
-        padding: 12px 0;
-    }
-
-    .brand {
-        font-size: 1.25rem;
-        text-align: center;
-    }
-
-    header nav {
-        display: none;
-    }
-
-    .grid, .games, .plans {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .categories {
-        grid-template-columns: 1fr 1fr;
-    }
-
+@media(max-width:800px) {
+.grid {
+grid-template-columns:repeat(2,1fr);
+}
+.games,.catgrid {
+grid-template-columns:repeat(2,1fr);
+}
+.plans {
+grid-template-columns:1fr;
+}
+.top {
+align-items:flex-start;
+flex-direction:column;
+}
+nav {
+gap:11px;
+}
 }
 
-@media(max-width:480px) {
-
-    .grid, .games, .plans {
-        grid-template-columns: 1fr;
-    }
-
-    .section-head {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .gta-banner {
-        min-height: 190px;
-    }
-
-    .hero-title {
-        letter-spacing: -2px;
-    }
-
-    .bottom-nav a {
-        font-size: .62rem;
-    }
-
-    .bottom-nav span {
-        font-size: 1.2rem;
-    }
-
+@media(max-width:520px) {
+main {
+padding:15px 12px 95px;
 }
-
+.grid {
+grid-template-columns:1fr 1fr;
+gap:9px;
+}
+.visual {
+height:85px;
+}
+.content {
+padding:11px;
+}
+.content h3 {
+font-size:15px;
+}
+.two {
+grid-template-columns:1fr;
+}
+.bottom {
+display:flex;
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+z-index:30;
+justify-content:space-around;
+background:#090b16f5;
+border-top:1px solid var(--line);
+padding:10px 3px;
+}
+.bottom a {
+font-size:11px;
+color:var(--muted);
+}
+}
 </style>
 </head>
 
 <body>
 
-<!-- EN-TETE -->
-
 <header>
-    <div class="wrap top">
+<div class="top">
+<a class="logo" href="#accueil">BERTIN <span>GAMING NEWS</span></a>
 
-        <a href="#accueil" class="brand">
-            <b>BERTIN</b> GAMING NEWS
-        </a>
-
-        <nav>
-            <a href="#accueil">Accueil</a>
-            <a href="#actualites">Actualités</a>
-            <a href="#jeux">Jeux</a>
-            <a href="#premium">Premium</a>
-            <a href="#contact">Contact</a>
-        </nav>
-
-    </div>
+<nav>
+<a href="#accueil">Accueil</a>
+<a href="#actualites">Actualités</a>
+<a href="#jeux">Jeux</a>
+<a href="#categories">Catégories</a>
+<a href="#premium">Premium</a>
+<a href="#contact">Contact</a>
+</nav>
+</div>
 </header>
 
-<main class="wrap">
+<main>
 
-<!-- ACCUEIL -->
+<section id="accueil" class="hero">
 
-<section class="hero" id="accueil">
+<div class="eyebrow">
+ACTUALITÉS • JEUX • ASTUCES • GAMING
+</div>
 
-    <div class="eyebrow">Le rendez-vous des gamers</div>
+<h1>BERTIN GAMING NEWS</h1>
 
-    <h1 class="hero-title">
-        BERTIN<br>GAMING NEWS
-    </h1>
+<p>
+Le rendez-vous des gamers. Retrouvez les nouveautés,
+les actualités, les jeux et les informations gaming
+au même endroit.
+</p>
 
-    <p>
-        Bienvenue sur BERTIN GAMING NEWS !
-        Retrouve les actualités, les jeux vidéo,
-        les nouveautés PSP, GTA, Naruto, eFootball,
-        les jeux d'action et les astuces gaming.
-    </p>
+<div class="actions">
+<a class="btn" href="#actualites">Voir les actualités</a>
+<a class="btn secondary" href="#jeux">Explorer les jeux</a>
+</div>
 
-    <div class="actions">
-        <a href="#actualites" class="btn">Voir les actualités</a>
-        <a href="#jeux" class="btn secondary">Explorer les jeux</a>
-    </div>
+<div class="actions">
+<button class="btn" onclick="shareWebsite()">
+📤 Partager le site
+</button>
 
-</section>
+<button class="btn secondary" onclick="copyWebsiteLink()">
+🔗 Copier le lien
+</button>
+</div>
 
-<!-- BANNIERE GTA IV -->
-
-<section class="gta-banner">
-
-    <div class="gta-banner-content">
-
-        <div class="eyebrow">Univers Rockstar Games</div>
-
-        <h2>GTA IV</h2>
-
-        <p>
-            Découvre les actualités, les informations,
-            les vidéos et l'univers de Grand Theft Auto IV.
-        </p>
-
-        <a class="btn"
-           href="https://www.rockstargames.com/games/IV"
-           target="_blank" rel="noopener">
-            Découvrir GTA IV ↗
-        </a>
-
-    </div>
+<p id="shareMessage" class="muted"></p>
 
 </section>
 
-<!-- ACTUALITES -->
+<section class="section">
 
-<section id="actualites">
+<div class="banner">
+<div>
 
-    <div class="section-head">
+<div class="eyebrow">UNIVERS ROCKSTAR GAMES</div>
 
-        <div>
-            <div class="eyebrow">À la une</div>
-            <h2>Actualités gaming</h2>
-        </div>
+<h2>Plonge dans l'univers de GTA IV</h2>
 
-        <p class="muted" id="today"></p>
+<p class="muted">
+Actualités et informations autour de la saga
+Grand Theft Auto.
+</p>
 
-    </div>
+<a class="btn"
+href="https://www.rockstargames.com/games/IV"
+target="_blank" rel="noopener">
+Découvrir GTA IV ↗
+</a>
 
-    <div class="tools">
-
-        <input id="search" type="search"
-               placeholder="Rechercher un jeu ou une actualité...">
-
-        <button class="chip active" data-filter="Tous">Tout</button>
-        <button class="chip" data-filter="GTA">GTA</button>
-        <button class="chip" data-filter="PlayStation">PlayStation</button>
-        <button class="chip" data-filter="Mobile">Mobile</button>
-        <button class="chip" data-filter="E-sport">E-sport</button>
-
-    </div>
-
-    <div class="grid" id="newsGrid">
-
-        <article class="card" data-category="GTA">
-            <div class="visual">🚗</div>
-            <div class="content">
-                <div class="tag">GTA / Rockstar</div>
-                <h3>Les actualités GTA</h3>
-                <p>Retrouve les annonces et nouveautés de Rockstar Games.</p>
-                <a class="read" href="https://www.rockstargames.com/newswire" target="_blank" rel="noopener">Lire les actualités ↗</a>
-            </div>
-        </article>
-
-        <article class="card" data-category="Mobile">
-            <div class="visual">⚽</div>
-            <div class="content">
-                <div class="tag">eFootball</div>
-                <h3>Actualités eFootball</h3>
-                <p>Découvre les nouveautés, événements et mises à jour du jeu.</p>
-                <a class="read" href="https://www.konami.com/efootball/" target="_blank" rel="noopener">Lire les actualités ↗</a>
-            </div>
-        </article>
-
-        <article class="card" data-category="PlayStation">
-            <div class="visual">🎮</div>
-            <div class="content">
-                <div class="tag">PlayStation</div>
-                <h3>Actualités PlayStation</h3>
-                <p>Découvre les annonces et les nouveautés PlayStation.</p>
-                <a class="read" href="https://blog.playstation.com/" target="_blank" rel="noopener">Lire les actualités ↗</a>
-            </div>
-        </article>
-
-        <article class="card" data-category="Mobile">
-            <div class="visual">🥷</div>
-            <div class="content">
-                <div class="tag">Naruto</div>
-                <h3>Actualités Naruto</h3>
-                <p>Découvre les nouveautés de l'univers Naruto.</p>
-                <a class="read" href="https://naruto-official.com/" target="_blank" rel="noopener">Voir le site officiel ↗</a>
-            </div>
-        </article>
-
-        <article class="card" data-category="E-sport">
-            <div class="visual">🏆</div>
-            <div class="content">
-                <div class="tag">E-sport</div>
-                <h3>Compétitions gaming</h3>
-                <p>Découvre les actualités et événements e-sport.</p>
-                <a class="read" href="https://www.esports.com/" target="_blank" rel="noopener">Explorer ↗</a>
-            </div>
-        </article>
-
-        <article class="card" data-category="Mobile">
-            <div class="visual">📱</div>
-            <div class="content">
-                <div class="tag">Android Gaming</div>
-                <h3>Jeux Android</h3>
-                <p>Découvre les jeux disponibles sur Android.</p>
-                <a class="read" href="https://play.google.com/store/games" target="_blank" rel="noopener">Explorer Google Play ↗</a>
-            </div>
-        </article>
-
-    </div>
+</div>
+</div>
 
 </section>
 
-<!-- BIBLIOTHEQUE DE JEUX -->
-
-<section id="jeux">
-
-    <div class="section-head">
-        <div>
-            <div class="eyebrow">Bibliothèque gaming</div>
-            <h2>Jeux et téléchargements</h2>
-        </div>
-    </div>
-
-    <div class="notice">
-        Retrouve ici des liens vers les boutiques officielles,
-        les jeux gratuits de la communauté et les ressources PSP.
-        Vérifie toujours la compatibilité de ton appareil.
-    </div>
-
-    <div class="games">
-
-        <div class="game">
-            <div class="emoji">🎮</div>
-            <h3>Jeux PSP</h3>
-            <p>Explore les jeux et créations disponibles pour PSP.</p>
-            <a class="read" href="https://www.gamebrew.org/wiki/List_of_PSP_homebrew_games" target="_blank" rel="noopener">Explorer les jeux PSP ↗</a>
-        </div>
-
-        <div class="game">
-            <div class="emoji">🥷</div>
-            <h3>Naruto</h3>
-            <p>Découvre les jeux Naruto et leurs plateformes officielles.</p>
-            <a class="read" href="https://naruto-official.com/en/game" target="_blank" rel="noopener">Découvrir Naruto ↗</a>
-        </div>
-
-        <div class="game">
-            <div class="emoji">🚗</div>
-            <h3>GTA San Andreas</h3>
-            <p>Découvre la version Android officielle.</p>
-            <a class="read" href="https://play.google.com/store/apps/details?id=com.rockstargames.gtasa" target="_blank" rel="noopener">Voir le jeu ↗</a>
-        </div>
-
-        <div class="game">
-            <div class="emoji">🌴</div>
-            <h3>GTA Vice City</h3>
-            <p>Retrouve GTA Vice City sur mobile.</p>
-            <a class="read" href="https://play.google.com/store/apps/details?id=com.rockstargames.gtavc" target="_blank" rel="noopener">Voir le jeu ↗</a>
-        </div>
-
-        <div class="game">
-            <div class="emoji">🏙️</div>
-            <h3>GTA III</h3>
-            <p>Découvre le célèbre jeu Rockstar.</p>
-            <a class="read" href="https://play.google.com/store/apps/details?id=com.rockstar.gta3" target="_blank" rel="noopener">Voir le jeu ↗</a>
-        </div>
-
-        <div class="game">
-            <div class="emoji">⚽</div>
-            <h3>eFootball</h3>
-            <p>Le jeu de football de Konami pour Android.</p>
-            <a class="read" href="https://play.google.com/store/apps/details?id=jp.konami.pesam" target="_blank" rel="noopener">Télécharger ↗</a>
-        </div>
-
-        <div class="game">
-            <div class="emoji">🥊</div>
-            <h3>Jeux d'action PSP</h3>
-            <p>Découvre les créations gratuites de la communauté PSP.</p>
-            <a class="read" href="https://www.gamebrew.org/wiki/List_of_PSP_homebrew_games" target="_blank" rel="noopener">Explorer ↗</a>
-        </div>
-
-        <div class="game">
-            <div class="emoji">🕹️</div>
-            <h3>Démos PSP</h3>
-            <p>Découvre les démos gratuites compatibles avec PPSSPP.</p>
-            <a class="read" href="https://www.ppsspp.org/gethomebrew/" target="_blank" rel="noopener">Voir les démos ↗</a>
-        </div>
-
-        <div class="game">
-            <div class="emoji">🔥</div>
-            <h3>Homebrew PSP</h3>
-            <p>Des jeux et applications gratuits créés pour PSP.</p>
-            <a class="read" href="https://www.ppsspp.org/docs/getting-started/how-to-get-demos-and-homebrew/" target="_blank" rel="noopener">Explorer ↗</a>
-        </div>
-
-        <div class="game">
-            <div class="emoji">📱</div>
-            <h3>PPSSPP Android</h3>
-            <p>Télécharge l'émulateur PSP pour Android.</p>
-            <a class="read" href="https://www.ppsspp.org/" target="_blank" rel="noopener">Télécharger PPSSPP ↗</a>
-        </div>
-
-        <div class="game">
-            <div class="emoji">🔫</div>
-            <h3>Call of Duty</h3>
-            <p>Découvre les jeux et nouveautés Call of Duty.</p>
-            <a class="read" href="https://www.callofduty.com/" target="_blank" rel="noopener">Explorer ↗</a>
-        </div>
-
-        <div class="game">
-            <div class="emoji">🎯</div>
-            <h3>Free Fire</h3>
-            <p>Découvre le jeu mobile de Garena.</p>
-            <a class="read" href="https://ff.garena.com/" target="_blank" rel="noopener">Site officiel ↗</a>
-        </div>
-
-        <div class="game">
-            <div class="emoji">🪖</div>
-            <h3>PUBG Mobile</h3>
-            <p>Découvre les informations et téléchargements officiels.</p>
-            <a class="read" href="https://www.pubgmobile.com/" target="_blank" rel="noopener">Site officiel ↗</a>
-        </div>
-
-        <div class="game">
-            <div class="emoji">💻</div>
-            <h3>Jeux PC</h3>
-            <p>Découvre des jeux PC sur une boutique officielle.</p>
-            <a class="read" href="https://store.steampowered.com/" target="_blank" rel="noopener">Explorer Steam ↗</a>
-        </div>
-
-        <div class="game">
-            <div class="emoji">🎮</div>
-            <h3>Jeux Rockstar</h3>
-            <p>Explore les différents jeux de Rockstar Games.</p>
-            <a class="read" href="https://www.rockstargames.com/games" target="_blank" rel="noopener">Voir les jeux ↗</a>
-        </div>
-
-    </div>
-
-    <div class="notice">
-        <strong>Attention :</strong>
-        Les jeux commerciaux PSP, GTA et Naruto sont protégés par le droit d'auteur.
-        Cette bibliothèque ne distribue pas de copies non autorisées.
-        Pour les jeux PSP, utilise tes propres copies.
-    </div>
-
-</section>
-
-<!-- CATEGORIES -->
-
-<section id="categories">
-
-    <div class="section-head">
-        <div>
-            <div class="eyebrow">Explore</div>
-            <h2>Nos catégories</h2>
-            <p class="muted">
-                Explore les différents univers du gaming.
-            </p>
-        </div>
-    </div>
-
-    <div class="categories">
-
-        <a class="cat" href="#jeux">
-            <span>🚗</span>
-            GTA
-            <small>Rockstar Games</small>
-        </a>
-
-        <a class="cat" href="#jeux">
-            <span>🥷</span>
-            Naruto
-            <small>Jeux de combat</small>
-        </a>
-
-        <a class="cat" href="#jeux">
-            <span>⚽</span>
-            eFootball
-            <small>Football</small>
-        </a>
-
-        <a class="cat" href="#jeux">
-            <span>🎮</span>
-            PSP
-            <small>Jeux portables</small>
-        </a>
-
-        <a class="cat" href="#jeux">
-            <span>🔫</span>
-            Action
-            <small>Combat et aventure</small>
-        </a>
-
-        <a class="cat" href="#jeux">
-            <span>📱</span>
-            Android
-            <small>Jeux mobiles</small>
-        </a>
-
-        <a class="cat" href="#jeux">
-            <span>💻</span>
-            PC Gaming
-            <small>Jeux PC</small>
-        </a>
-
-        <a class="cat" href="#jeux">
-            <span>🏆</span>
-            E-sport
-            <small>Compétitions</small>
-        </a>
-
-    </div>
-
-</section>
-<!-- PREMIUM -->
-
-<section id="premium">
-
-    <div class="section-head">
-        <div>
-            <div class="eyebrow">Membres</div>
-            <h2>Abonnement Premium</h2>
-        </div>
-    </div>
-
-    <div class="plans">
-
-        <div class="plan">
-            <div class="tag">Gratuit</div>
-            <div class="price">0 $</div>
-            <p class="muted">Pour découvrir le site.</p>
-            <ul>
-                <li>Actualités publiques</li>
-                <li>Liens des jeux</li>
-                <li>Accès aux catégories</li>
-            </ul>
-            <a href="#actualites" class="btn secondary">Continuer gratuitement</a>
-        </div>
-
-        <div class="plan featured">
-            <div class="tag">Populaire</div>
-            <div class="price">2 $ / mois</div>
-            <p class="muted">Accès Premium mensuel.</p>
-            <ul>
-                <li>Articles exclusifs</li>
-                <li>Guides et astuces</li>
-                <li>Analyses gaming</li>
-                <li>Assistance WhatsApp</li>
-            </ul>
-            <a class="btn" href="https://wa.me/243978000683?text=Bonjour%2C%20je%20souhaite%20m%27abonner%20au%20Premium." target="_blank" rel="noopener">Demander Premium</a>
-        </div>
-
-        <div class="plan">
-            <div class="tag">Annuel</div>
-            <div class="price">20 $ / an</div>
-            <p class="muted">Accès pendant 12 mois.</p>
-            <ul>
-                <li>Avantages Premium</li>
-                <li>Guides exclusifs</li>
-                <li>Assistance WhatsApp</li>
-            </ul>
-            <a class="btn" href="https://wa.me/243978000683?text=Bonjour%2C%20je%20souhaite%20un%20abonnement%20Premium%20annuel." target="_blank" rel="noopener">Demander Premium</a>
-        </div>
-
-    </div>
-
-    <div class="notice">
-        Les abonnements sont actuellement organisés manuellement par WhatsApp.
-        Les paiements automatiques Airtel Money, Orange Money et M-Pesa ne sont pas encore connectés.
-    </div>
-
-</section>
-
-<!-- PROFIL -->
-
-<section id="profil">
-
-    <div class="section-head">
-        <div>
-            <div class="eyebrow">Mon espace</div>
-            <h2>Mon profil</h2>
-        </div>
-    </div>
-
-    <div class="box">
-
-        <div class="setting">
-            <label for="profileName">Ton nom ou pseudo</label>
-            <input id="profileName" type="text" placeholder="Entre ton pseudo">
-        </div>
-
-        <button class="btn" onclick="saveProfile()">Enregistrer mon profil</button>
-
-        <p id="profileMessage" class="muted"></p>
-
-        <div class="notice">
-            Ton profil est enregistré uniquement dans le navigateur de ton téléphone.
-            Ce n'est pas encore un compte sécurisé avec mot de passe.
-        </div>
-
-    </div>
-
-</section>
-
-<!-- PARAMETRES -->
-
-<section id="parametres">
-
-    <div class="section-head">
-        <div>
-            <div class="eyebrow">Personnalisation</div>
-            <h2>Paramètres</h2>
-        </div>
-    </div>
-
-    <div class="box">
-
-        <div class="setting">
-            <label>Thème du site</label>
-            <select id="themeSelect" onchange="changeTheme(this.value)">
-                <option value="dark">Mode sombre</option>
-                <option value="light">Mode clair</option>
-            </select>
-        </div>
-
-        <div class="setting">
-            <label>Couleur principale</label>
-
-            <div class="color-options">
-                <button class="color-btn" style="background:#20e5ff" onclick="changeColor('#20e5ff')"></button>
-                <button class="color-btn" style="background:#a855f7" onclick="changeColor('#a855f7')"></button>
-                <button class="color-btn" style="background:#28dc75" onclick="changeColor('#28dc75')"></button>
-                <button class="color-btn" style="background:#ffb51b" onclick="changeColor('#ffb51b')"></button>
-                <button class="color-btn" style="background:#ff405f" onclick="changeColor('#ff405f')"></button>
-            </div>
-
-        </div>
-
-        <div class="setting">
-            <label for="fontSize">Taille du texte</label>
-            <select id="fontSize" onchange="changeSize(this.value)">
-                <option value="14px">Petite</option>
-                <option value="16px" selected>Normale</option>
-                <option value="18px">Grande</option>
-                <option value="20px">Très grande</option>
-            </select>
-        </div>
-
-        <button class="btn secondary" onclick="resetSettings()">
-            Réinitialiser les paramètres
-        </button>
-
-    </div>
-
-</section>
-
-<!-- CONTACT -->
-
-<section id="contact">
-
-    <div class="contact">
-
-        <div class="eyebrow">Besoin d'aide ?</div>
-
-        <h2>Contacter BERTIN GAMING NEWS</h2>
-
-        <p class="muted">
-            Une question sur les jeux, les actualités ou les abonnements ?
-            Contacte directement l'administrateur.
-        </p>
-
-        <a class="btn"
-           href="https://wa.me/243978000683?text=Bonjour%20BERTIN%20GAMING%20NEWS"
-           target="_blank" rel="noopener">
-            Nous contacter sur WhatsApp ↗
-        </a>
-
-    </div>
-
-</section>
-
-<!-- A PROPOS -->
-
-<section id="apropos" class="notice">
-
-    <strong>À propos de BERTIN GAMING NEWS</strong>
-
-    <p>
-        BERTIN GAMING NEWS est une plateforme consacrée à l'univers du gaming.
-        Notre objectif est de partager les dernières actualités des jeux vidéo,
-        les nouveautés, les astuces et les guides.
-    </p>
-
-    <p>
-        Retrouve ici des informations sur les jeux PSP, GTA, Naruto,
-        eFootball, PlayStation, Android et PC.
-    </p>
-
-    <p>
-        Merci de faire partie de notre communauté gaming !
-    </p>
-
-</section>
-
-</main>
-
-<!-- PIED DE PAGE -->
-
-<footer hidden>
-
-    <div class="wrap">
-
-        <h3 style="color:var(--cyan)">
-            BERTIN GAMING NEWS
-        </h3>
-
-        <p>Actualités • Jeux • Astuces • Actus</p>
-
-        <p>
-            <a href="#accueil">Accueil</a> |
-            <a href="#actualites">Actualités</a> |
-            <a href="#jeux">Jeux</a> |
-            <a href="#premium">Premium</a> |
-            <a href="#contact">Contact</a>
-        </p>
-
-        <p>
-            © <span id="year"></span> BERTIN GAMING NEWS.
-            Tous droits réservés.
-        </p>
-
-    </div>
-
-</footer>
-
-<!-- NAVIGATION BASSE -->
-
-<div class="bottom-nav">
-
-    <a href="#accueil" data-page="accueil">
-        <span>🏠</span>Accueil
-    </a>
-
-    <a href="#actualites" data-page="actualites">
-        <span>📰</span>Actus
-    </a>
-
-    <a href="#jeux" data-page="jeux">
-        <span>🎮</span>Jeux
-    </a>
-
-    <a href="#premium" data-page="premium">
-        <span>⭐</span>Premium
-    </a>
-
-    <a href="#profil" data-page="profil">
-        <span>👤</span>Profil
-    </a>
-
-    <a href="#parametres" data-page="parametres">
-        <span>⚙️</span>Réglages
-    </a>
+<section id="actualites" class="section">
+
+<div class="section-head">
+<div>
+<div class="eyebrow">RESTEZ INFORMÉS</div>
+<h2>Actualités gaming</h2>
+<div class="muted">
+Sélection de rubriques et de plateformes officielles.
+</div>
+</div>
+</div>
+
+<div class="toolbar">
+<input id="searchInput"
+type="search"
+placeholder="Rechercher un jeu ou une actualité…"
+oninput="filterCards()">
+</div>
+
+<div class="chips">
+
+<button class="chip active"
+onclick="setFilter('Tous',this)">Tous</button>
+
+<button class="chip"
+onclick="setFilter('GTA',this)">GTA</button>
+
+<button class="chip"
+onclick="setFilter('PlayStation',this)">PlayStation / PSP</button>
+
+<button class="chip"
+onclick="setFilter('Mobile',this)">Mobile</button>
+
+<button class="chip"
+onclick="setFilter('Football',this)">Football</button>
+
+<button class="chip"
+onclick="setFilter('PC',this)">PC</button>
+
+<button class="chip"
+onclick="setFilter('E-sport',this)">E-sport</button>
 
 </div>
 
-<!-- WHATSAPP FLOTTANT -->
+<div class="grid" id="newsGrid">
+
+<article class="card" data-category="GTA">
+<div class="visual">🚘</div>
+<div class="content">
+<div class="tag">GTA</div>
+<h3>Univers Grand Theft Auto</h3>
+<p>Retrouvez les informations et les nouveautés de la franchise GTA.</p>
+<a class="read" href="https://www.rockstargames.com/"
+target="_blank" rel="noopener">Site Rockstar ↗</a>
+</div>
+</article>
+
+<article class="card" data-category="Football">
+<div class="visual">⚽</div>
+<div class="content">
+<div class="tag">FOOTBALL</div>
+<h3>eFootball</h3>
+<p>Actualités, mises à jour et informations sur eFootball.</p>
+<a class="read" href="https://www.konami.com/efootball/"
+target="_blank" rel="noopener">Site officiel ↗</a>
+</div>
+</article>
+
+<article class="card" data-category="PlayStation">
+<div class="visual">🎮</div>
+<div class="content">
+<div class="tag">PLAYSTATION</div>
+<h3>Univers PlayStation</h3>
+<p>Découvrez les jeux et annonces PlayStation.</p>
+<a class="read" href="https://www.playstation.com/"
+target="_blank" rel="noopener">Site officiel ↗</a>
+</div>
+</article>
+
+<article class="card" data-category="PlayStation">
+<div class="visual">🍥</div>
+<div class="content">
+<div class="tag">NARUTO</div>
+<h3>Jeux Naruto</h3>
+<p>Jeux, personnages et actualités de l'univers Naruto.</p>
+<a class="read" href="https://www.bandainamcoent.com/"
+target="_blank" rel="noopener">Bandai Namco ↗</a>
+</div>
+</article>
+
+<article class="card" data-category="E-sport">
+<div class="visual">🏆</div>
+<div class="content">
+<div class="tag">E-SPORT</div>
+<h3>Compétitions gaming</h3>
+<p>Suivez les compétitions et l'actualité de l'e-sport.</p>
+<a class="read" href="https://www.esports.net/"
+target="_blank" rel="noopener">Actualités e-sport ↗</a>
+</div>
+</article>
+
+<article class="card" data-category="Mobile">
+<div class="visual">📱</div>
+<div class="content">
+<div class="tag">ANDROID GAMING</div>
+<h3>Jeux Android</h3>
+<p>Jeux mobiles, nouveautés et astuces pour Android.</p>
+<a class="read" href="https://play.google.com/store/games"
+target="_blank" rel="noopener">Google Play Jeux ↗</a>
+</div>
+</article>
+
+<!-- FOOTBALL ANDROID -->
+
+<article class="card" data-category="Mobile Football">
+<div class="visual">⚽📱</div>
+<div class="content">
+<div class="tag">FOOTBALL ANDROID</div>
+<h3>Jeux de football Android</h3>
+<p>EA SPORTS FC Mobile, Dream League Soccer,
+Total Football, Football League et Score! Hero.</p>
+<a class="read"
+href="https://play.google.com/store/search?q=football%20games&c=apps"
+target="_blank" rel="noopener">Voir les jeux ↗</a>
+</div>
+</article>
+
+<!-- FOOTBALL PSP -->
+
+<article class="card" data-category="PlayStation Football">
+<div class="visual">⚽🎮</div>
+<div class="content">
+<div class="tag">FOOTBALL PSP</div>
+<h3>Jeux de football PSP</h3>
+<p>FIFA, PES, FIFA Street et Winning Eleven.
+Vérifiez les éditions et disponibilités officielles.</p>
+<a class="read"
+href="https://www.playstation.com/"
+target="_blank" rel="noopener">Informations PlayStation ↗</a>
+</div>
+</article>
+
+<!-- FOOTBALL PC -->
+
+<article class="card" data-category="PC Football">
+<div class="visual">⚽💻</div>
+<div class="content">
+<div class="tag">FOOTBALL PC</div>
+<h3>Jeux de football PC</h3>
+<p>EA SPORTS FC, eFootball et Football Manager.</p>
+<a class="read"
+href="https://store.steampowered.com/search/?term=football"
+target="_blank" rel="noopener">Voir les jeux PC ↗</a>
+</div>
+</article>
+
+</div>
+</section><!-- BIBLIOTHEQUE DE JEUX -->
+
+<section id="jeux" class="section">
+
+<div class="section-head">
+<div>
+<div class="eyebrow">BIBLIOTHÈQUE</div>
+<h2>Explorer les jeux</h2>
+<div class="muted">
+Accès aux pages officielles et aux boutiques de jeux.
+</div>
+</div>
+</div>
+
+<div class="games">
+
+<div class="game">
+🎮
+<b>PPSSPP / PSP</b>
+<small>Émulateur et informations</small>
+<br>
+<a class="read" href="https://www.ppsspp.org/"
+target="_blank" rel="noopener">Site PPSSPP ↗</a>
+</div>
+
+<div class="game">
+🚗
+<b>GTA</b>
+<small>Jeux et univers Rockstar</small>
+<br>
+<a class="read" href="https://www.rockstargames.com/"
+target="_blank" rel="noopener">Rockstar ↗</a>
+</div>
+
+<div class="game">
+🍥
+<b>Naruto</b>
+<small>Jeux et actualités</small>
+<br>
+<a class="read" href="https://www.bandainamcoent.com/"
+target="_blank" rel="noopener">Bandai Namco ↗</a>
+</div>
+
+<div class="game">
+⚽
+<b>eFootball</b>
+<small>Football sur console et mobile</small>
+<br>
+<a class="read" href="https://www.konami.com/efootball/"
+target="_blank" rel="noopener">Konami ↗</a>
+</div>
+
+<div class="game">
+⚽
+<b>Football Android</b>
+<small>FC Mobile, DLS et autres</small>
+<br>
+<a class="read"
+href="https://play.google.com/store/search?q=football&c=apps"
+target="_blank" rel="noopener">Google Play ↗</a>
+</div>
+
+<div class="game">
+🔫
+<b>Action & combat</b>
+<small>Jeux d'action et aventure</small>
+<br>
+<a class="read" href="https://store.steampowered.com/"
+target="_blank" rel="noopener">Steam ↗</a>
+</div>
+
+<div class="game">
+📱
+<b>Free Fire / PUBG</b>
+<small>Jeux mobiles compétitifs</small>
+<br>
+<a class="read" href="https://play.google.com/store/games"
+target="_blank" rel="noopener">Google Play ↗</a>
+</div>
+
+<div class="game">
+💻
+<b>PC Gaming</b>
+<small>Jeux PC et nouveautés</small>
+<br>
+<a class="read" href="https://store.steampowered.com/"
+target="_blank" rel="noopener">Steam ↗</a>
+</div>
+
+</div>
+</section>
+
+
+<!-- CATEGORIES -->
+
+<section id="categories" class="section">
+
+<div class="section-head">
+<div>
+<div class="eyebrow">PARCOURIR</div>
+<h2>Catégories</h2>
+</div>
+</div>
+
+<div class="catgrid">
+
+<a class="cat" href="#actualites">
+<span>🚘</span>
+GTA
+</a>
+
+<a class="cat" href="#actualites">
+<span>🍥</span>
+Naruto
+</a>
+
+<a class="cat" href="#actualites">
+<span>⚽</span>
+eFootball
+</a>
+
+<a class="cat" href="#jeux">
+<span>🎮</span>
+PSP
+</a>
+
+<a class="cat" href="#jeux">
+<span>🥊</span>
+Action
+</a>
+
+<a class="cat" href="#jeux">
+<span>📱</span>
+Android
+</a>
+
+<a class="cat" href="#jeux">
+<span>💻</span>
+PC Gaming
+</a>
+
+<a class="cat" href="#actualites">
+<span>🏆</span>
+E-sport
+</a>
+
+</div>
+</section>
+
+
+<!-- PREMIUM -->
+
+<section id="premium" class="section">
+
+<div class="section-head">
+<div>
+<div class="eyebrow">SOUTENEZ LE SITE</div>
+<h2>Premium</h2>
+<div class="muted">
+Les abonnements sont organisés manuellement pour le moment.
+</div>
+</div>
+</div>
+
+<div class="plans">
+
+<div class="plan">
+<div class="tag">STARTER</div>
+<h3>Gratuit</h3>
+<div class="price">0 $</div>
+<p class="muted">
+Accès aux actualités et rubriques publiques.
+</p>
+<a class="btn secondary" href="#actualites">
+Découvrir
+</a>
+</div>
+
+<div class="plan">
+<div class="tag">PREMIUM</div>
+<h3>Mensuel</h3>
+<div class="price">À confirmer</div>
+<p class="muted">
+Contactez-nous pour connaître le prix
+et les avantages disponibles.
+</p>
+<a class="btn purple"
+href="https://wa.me/243978000683?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20Premium."
+target="_blank" rel="noopener">
+Demander Premium
+</a>
+</div>
+
+<div class="plan">
+<div class="tag">PAIEMENT</div>
+<h3>Mobile Money</h3>
+<p class="muted">
+Airtel Money, Orange Money et M-Pesa
+peuvent être discutés directement avec
+l'administrateur. Aucun paiement automatique
+n'est encore connecté.
+</p>
+<a class="btn secondary"
+href="https://wa.me/243978000683"
+target="_blank" rel="noopener">
+Contacter WhatsApp
+</a>
+</div>
+
+</div>
+</section>
+
+
+<!-- PROFIL ET PARAMETRES -->
+
+<section id="profil" class="section">
+
+<div class="section-head">
+<div>
+<div class="eyebrow">PERSONNALISATION</div>
+<h2>Profil & paramètres</h2>
+<div class="muted">
+Ces réglages sont enregistrés sur cet appareil.
+</div>
+</div>
+</div>
+
+<div class="box two">
+
+<div>
+
+<label for="visitorName">Votre pseudo</label>
+
+<input id="visitorName"
+placeholder="Entrer votre pseudo">
+
+<button class="btn" onclick="saveProfile()">
+Enregistrer
+</button>
+
+<p id="profileMessage" class="muted"></p>
+
+</div>
+
+<div>
+
+<label for="themeChoice">Thème du site</label>
+
+<select id="themeChoice"
+onchange="changeTheme(this.value)">
+
+<option value="dark">Sombre (par défaut)</option>
+<option value="blue">Bleu gaming</option>
+<option value="purple">Violet gaming</option>
+
+</select>
+
+<p class="muted">
+Le thème choisi sera mémorisé sur cet appareil.
+</p>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact" class="section">
+
+<div class="section-head">
+<div>
+<div class="eyebrow">RESTONS EN CONTACT</div>
+<h2>Contact & communauté</h2>
+</div>
+</div>
+
+<div class="box">
+
+<p>
+Une question, une suggestion ou envie de rejoindre
+la communauté BERTIN GAMING NEWS ?
+Contactez-nous.
+</p>
+
+<div class="actions" style="justify-content:flex-start">
+
+<a class="btn"
+href="https://wa.me/243978000683"
+target="_blank" rel="noopener">
+💬 WhatsApp
+</a>
+
+<a class="btn secondary"
+href="https://www.facebook.com/profile.php?id=61587518670936"
+target="_blank" rel="noopener noreferrer">
+📘 Suivre notre compte Facebook
+</a>
+
+<button class="btn secondary"
+onclick="shareWebsite()">
+📤 Partager
+</button>
+
+</div>
+
+</div>
+</section></main>
+
+<!-- BOUTON WHATSAPP -->
 
 <a class="whatsapp"
-   href="https://wa.me/243978000683"
-   target="_blank" rel="noopener">
-    💬 WhatsApp
+href="https://wa.me/243978000683"
+target="_blank"
+rel="noopener">
+WhatsApp
 </a>
+
+
+<!-- NAVIGATION MOBILE -->
+
+<div class="bottom">
+
+<a href="#accueil">🏠 Accueil</a>
+<a href="#actualites">📰 Actus</a>
+<a href="#jeux">🎮 Jeux</a>
+<a href="#premium">⭐ Premium</a>
+<a href="#contact">☎ Contact</a>
+
+</div>
+
+
+<!-- PIED DE PAGE -->
+
+<footer>
+
+BERTIN GAMING NEWS • Actualités • Jeux • Astuces • Actus
+
+<br>
+
+© <span id="year"></span> Tous droits réservés.
+
+</footer>
+
 
 <!-- JAVASCRIPT -->
 
 <script>
 
-/* DATE ET ANNEE */
-
-document.getElementById("year").textContent =
-    new Date().getFullYear();
-
-document.getElementById("today").textContent =
-    new Date().toLocaleDateString("fr-FR", {
-        weekday: "long",
-        year: "numeric",
-        month: "long",
-        day: "numeric"
-    });
+const SITE_URL =
+"https://bertinmoke265-ship-it.github.io/bertin-gaming/";
 
 
-/* PROFIL UTILISATEUR */
+// FILTRE DES ACTUALITES
 
-function saveProfile() {
+let currentFilter = "Tous";
 
-    const name = document
-        .getElementById("profileName")
-        .value.trim();
+function setFilter(category, button) {
 
-    if (!name) {
-        alert("Entre ton pseudo avant d'enregistrer.");
-        return;
-    }
+currentFilter = category;
 
-    localStorage.setItem("bgn_profile", name);
+document.querySelectorAll(".chip").forEach(x => {
+x.classList.remove("active");
+});
 
-    document.getElementById("profileMessage").textContent =
-        "Profil enregistré avec succès : " + name;
+button.classList.add("active");
 
-}
-
-const savedName = localStorage.getItem("bgn_profile");
-
-if (savedName) {
-    document.getElementById("profileName").value = savedName;
-}
-
-
-/* CHANGEMENT DE THEME */
-
-function changeTheme(theme) {
-
-    if (theme === "light") {
-
-        document.documentElement.style.setProperty("--bg", "#f2f4fa");
-        document.documentElement.style.setProperty("--panel", "#ffffff");
-        document.documentElement.style.setProperty("--panel2", "#e8ecf5");
-        document.documentElement.style.setProperty("--text", "#101526");
-        document.documentElement.style.setProperty("--muted", "#596277");
-        document.documentElement.style.setProperty("--line", "#d0d6e5");
-
-    } else {
-
-        document.documentElement.style.setProperty("--bg", "#080b18");
-        document.documentElement.style.setProperty("--panel", "#131a30");
-        document.documentElement.style.setProperty("--panel2", "#1b2340");
-        document.documentElement.style.setProperty("--text", "#f4f6ff");
-        document.documentElement.style.setProperty("--muted", "#aab2cc");
-        document.documentElement.style.setProperty("--line", "#293553");
-
-    }
-
-    localStorage.setItem("bgn_theme", theme);
+filterCards();
 
 }
 
 
-/* COULEUR PRINCIPALE */
+function filterCards() {
 
-function changeColor(color) {
+const q = (
+document.getElementById("searchInput").value || ""
+).toLowerCase();
 
-    document.documentElement.style.setProperty("--cyan", color);
+document.querySelectorAll("#newsGrid .card").forEach(card => {
 
-    localStorage.setItem("bgn_color", color);
+const cats = card.dataset.category || "";
 
-}
+const matchCategory =
+currentFilter === "Tous" ||
+cats.split(" ").includes(currentFilter);
 
+const matchText =
+card.innerText.toLowerCase().includes(q);
 
-/* TAILLE DU TEXTE */
-
-function changeSize(size) {
-
-    document.documentElement.style.setProperty("--size", size);
-
-    localStorage.setItem("bgn_size", size);
-
-}
-
-
-/* REINITIALISER */
-
-function resetSettings() {
-
-    localStorage.removeItem("bgn_theme");
-    localStorage.removeItem("bgn_color");
-    localStorage.removeItem("bgn_size");
-
-    location.reload();
-
-}
-
-
-/* RESTAURER LES PARAMETRES */
-
-const savedTheme = localStorage.getItem("bgn_theme");
-
-if (savedTheme) {
-    document.getElementById("themeSelect").value = savedTheme;
-    changeTheme(savedTheme);
-}
-
-const savedColor = localStorage.getItem("bgn_color");
-
-if (savedColor) {
-    changeColor(savedColor);
-}
-
-const savedSize = localStorage.getItem("bgn_size");
-
-if (savedSize) {
-    document.getElementById("fontSize").value = savedSize;
-    changeSize(savedSize);
-}
-
-
-/* RECHERCHE ACTUALITES */
-
-const searchInput = document.getElementById("search");
-
-const newsCards = document.querySelectorAll("#newsGrid .card");
-
-const filterButtons = document.querySelectorAll(".chip");
-
-let activeFilter = "Tous";
-
-function filterNews() {
-
-    const searchValue = searchInput.value.toLowerCase();
-
-    newsCards.forEach(card => {
-
-        const category = card.dataset.category;
-        const text = card.textContent.toLowerCase();
-
-        const matchesSearch = text.includes(searchValue);
-
-        const matchesCategory =
-            activeFilter === "Tous" || category === activeFilter;
-
-        card.style.display =
-            matchesSearch && matchesCategory ? "" : "none";
-
-    });
-
-}
-
-searchInput.addEventListener("input", filterNews);
-
-filterButtons.forEach(button => {
-
-    button.addEventListener("click", () => {
-
-        filterButtons.forEach(btn =>
-            btn.classList.remove("active")
-        );
-
-        button.classList.add("active");
-
-        activeFilter = button.dataset.filter;
-
-        filterNews();
-
-    });
+card.style.display =
+matchCategory && matchText ? "" : "none";
 
 });
 
-
-/* NAVIGATION ENTRE RUBRIQUES */
-
-const pageGroups = {
-
-    accueil: ["accueil"],
-
-    actualites: ["actualites"],
-
-    jeux: ["jeux", "categories"],
-
-    premium: ["premium"],
-
-    profil: ["profil"],
-
-    parametres: ["parametres"],
-
-    contact: ["contact", "apropos"]
-
-};
-
-const allSections = document.querySelectorAll("main > section");
-
-const footer = document.querySelector("footer");
-
-const gtaBanner = document.querySelector(".gta-banner");
-
-function showPage() {
-
-    let page = location.hash.replace("#", "") || "accueil";
-
-    if (page === "categories") {
-        page = "jeux";
-    }
-
-    if (page === "apropos") {
-        page = "contact";
-    }
-
-    if (!pageGroups[page]) {
-        page = "accueil";
-    }
-
-    allSections.forEach(section => {
-        section.hidden = true;
-    });
-
-    footer.hidden = true;
-
-    pageGroups[page].forEach(id => {
-
-        const section = document.getElementById(id);
-
-        if (section) {
-            section.hidden = false;
-        }
-
-    });
-
-    gtaBanner.hidden = page !== "accueil";
-
-    if (page === "contact") {
-        footer.hidden = false;
-    }
-
-    document.querySelectorAll(".bottom-nav a").forEach(link => {
-
-        link.classList.remove("active");
-
-        if (link.dataset.page === page) {
-            link.classList.add("active");
-        }
-
-    });
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-
 }
 
-window.addEventListener("hashchange", showPage);
-
-showPage();
-
-
-/* SERVICE WORKER */
-
-if ("serviceWorker" in navigator) {
-
-    window.addEventListener("load", () => {
-
-        navigator.serviceWorker.register("./service-worker.js")
-            .then(registration => {
-
-                console.log(
-                    "Application prête :",
-                    registration.scope
-                );
-
-            })
-            .catch(error => {
-
-                console.log(
-                    "Erreur Service Worker :",
-                    error
-                );
-
-            });
-
-    });
-
-}
 
 // PARTAGER LE SITE
-async function shareWebsite() {
-    const siteLink = "https://bertinmoke265-ship-it.github.io/bertin-gaming/";
 
-    if (navigator.share) {
-        try {
-            await navigator.share({
-                title: "BERTIN GAMING NEWS",
-                text: "Découvre BERTIN GAMING NEWS !",
-                url: siteLink
-            });
-        } catch (error) {
-            console.log("Partage annulé");
-        }
-    } else {
-        copyWebsiteLink();
-    }
+async function shareWebsite() {
+
+if (navigator.share) {
+
+try {
+
+await navigator.share({
+
+title: "BERTIN GAMING NEWS",
+
+text: "Découvre BERTIN GAMING NEWS !",
+
+url: SITE_URL
+
+});
+
+} catch(error) {
+
+console.log("Partage annulé");
+
 }
 
-// COPIER LE LIEN
-async function copyWebsiteLink() {
-    const siteLink = "https://bertinmoke265-ship-it.github.io/bertin-gaming/";
+} else {
 
-    try {
-        await navigator.clipboard.writeText(siteLink);
-        document.getElementById("shareMessage").textContent =
-            "✅ Lien copié ! Tu peux maintenant le partager.";
-    } catch (error) {
-        document.getElementById("shareMessage").textContent =
-            "Copie manuelle : " + siteLink;
-    }
-}</script>
+copyWebsiteLink();
+
+}
+
+}
+
+
+// COPIER LE LIEN
+
+async function copyWebsiteLink() {
+
+const msg = document.getElementById("shareMessage");
+
+try {
+
+if (navigator.clipboard && window.isSecureContext) {
+
+await navigator.clipboard.writeText(SITE_URL);
+
+} else {
+
+const t = document.createElement("textarea");
+
+t.value = SITE_URL;
+
+document.body.appendChild(t);
+
+t.select();
+
+document.execCommand("copy");
+
+t.remove();
+
+}
+
+msg.textContent =
+"✅ Lien copié ! Tu peux maintenant le partager.";
+
+} catch(error) {
+
+msg.textContent = "Copie ce lien : " + SITE_URL;
+
+}
+
+}
+
+
+// ENREGISTRER LE PROFIL
+
+function saveProfile() {
+
+const n =
+document.getElementById("visitorName").value.trim();
+
+localStorage.setItem("bgn_name", n);
+
+document.getElementById("profileMessage").textContent =
+n ? "✅ Profil enregistré : " + n : "Pseudo effacé.";
+
+}
+
+
+// CHANGER LE THEME
+
+function changeTheme(v) {
+
+const r = document.documentElement;
+
+if (v === "blue") {
+
+r.style.setProperty("--bg", "#061321");
+
+r.style.setProperty("--panel", "#10263d");
+
+r.style.setProperty("--panel2", "#173653");
+
+}
+
+else if (v === "purple") {
+
+r.style.setProperty("--bg", "#12091e");
+
+r.style.setProperty("--panel", "#241333");
+
+r.style.setProperty("--panel2", "#35204b");
+
+}
+
+else {
+
+r.style.setProperty("--bg", "#080b18");
+
+r.style.setProperty("--panel", "#131a30");
+
+r.style.setProperty("--panel2", "#1b2340");
+
+}
+
+localStorage.setItem("bgn_theme", v);
+
+}
+
+
+// ANNEE AUTOMATIQUE
+
+document.getElementById("year").textContent =
+new Date().getFullYear();
+
+
+// CHARGER LE PROFIL
+
+document.getElementById("visitorName").value =
+localStorage.getItem("bgn_name") || "";
+
+
+// CHARGER LE THEME
+
+const savedTheme =
+localStorage.getItem("bgn_theme") || "dark";
+
+document.getElementById("themeChoice").value =
+savedTheme;
+
+changeTheme(savedTheme);
+
+
+// SERVICE WORKER
+
+if ("serviceWorker" in navigator &&
+location.protocol.startsWith("http")) {
+
+window.addEventListener("load", () => {
+
+navigator.serviceWorker.register("./service-worker.js")
+.catch(() => {});
+
+});
+
+}
+
+</script>
 
 </body>
 </html>
