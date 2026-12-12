@@ -461,7 +461,8 @@ color:var(--muted);
 ACTUALITÉS • JEUX • ASTUCES • GAMING
 </div>
 
-<h1>BERTIN GAMING NEWS</h1>
+
+<h1>BERTIN GAMING PRO</h1>
 
 <p>
 Le rendez-vous des gamers. Retrouvez les nouveautés,
@@ -1234,19 +1235,40 @@ navigator.serviceWorker.register("./service-worker.js")
 
 }
 
-</script><a href="connexion.html" style="
-position:fixed;
-bottom:85px;
-right:15px;
-background:#2055e8;
-color:white;
-padding:13px 22px;
-border-radius:30px;
-text-decoration:none;
-font-weight:bold;
-z-index:9999;">
-🔐 Connexion
-</a>
+</script><!-- CONNEXION OBLIGATOIRE -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+(async function () {
+
+    document.body.style.display = "none";
+
+    const SUPABASE_URL = "https://clkknrtsbjbokzfmhgjl.supabase.co";
+
+    const SUPABASE_KEY = "sb_publishable_unpOPOj118uojBSeysuhPw_jrGjaI4V";
+
+    const client = supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+    );
+
+    const { data, error } = await client.auth.getSession();
+
+    if (error || !data.session) {
+        window.location.replace("connexion.html");
+        return;
+    }
+
+    document.body.style.display = "";
+
+    client.auth.onAuthStateChange((event) => {
+        if (event === "SIGNED_OUT") {
+            window.location.replace("connexion.html");
+        }
+    });
+
+})();
+</script>
 
 </body>
 </html>
