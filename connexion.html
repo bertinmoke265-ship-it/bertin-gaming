@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connexion - BERTIN GAMING NEWS</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:#080b18;
+ color:white;
+ font-family:Arial,sans-serif;
+ padding:20px;
+}
+.box{
+ width:100%;
+ max-width:420px;
+ background:#131a30;
+ padding:28px;
+ border-radius:22px;
+ border:1px solid #263451;
+}
+h1{text-align:center;color:#20e5ff}
+p{text-align:center;color:#aaa}
+input{
+ width:100%;
+ padding:15px;
+ margin:9px 0;
+ border-radius:10px;
+ border:1px solid #34415f;
+ background:#080b18;
+ color:white;
+ font-size:16px;
+}
+button{
+ width:100%;
+ padding:15px;
+ margin-top:12px;
+ border:0;
+ border-radius:10px;
+ background:linear-gradient(90deg,#20e5ff,#a855f7);
+ color:white;
+ font-weight:bold;
+ font-size:16px;
+}
+a{color:#20e5ff;cursor:pointer}
+#message{text-align:center;margin-top:15px}
+.hidden{display:none}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h1>BERTIN GAMING NEWS</h1>
+<p>Ton espace gamer commence ici 🎮</p>
+
+<div id="auth">
+<input id="email" type="email" placeholder="Adresse e-mail">
+<input id="password" type="password" placeholder="Mot de passe">
+
+<button onclick="login()">Se connecter</button>
+<button onclick="signup()">Créer un compte</button>
+
+<p><a onclick="forgotPassword()">Mot de passe oublié ?</a></p>
+</div>
+
+<div id="profile" class="hidden">
+<h2>Bienvenue !</h2>
+<p id="userEmail"></p>
+<button onclick="logout()">Se déconnecter</button>
+</div>
+
+<p id="message"></p>
+<p><a href="./index.html">← Retour à l'accueil</a></p>
+</div>
+
+<script>
+const SUPABASE_URL =
+"https://clkknrtsbjbokzfmhgjl.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_unpOPOj118uojBSeysuhPw_jrGjaI4V";
+
+const supabaseClient = window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
+
+const message = document.getElementById("message");
+
+function showMessage(text){
+ message.textContent = text;
+}
+
+async function signup(){
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
+
+ if(!email || password.length < 6){
+  showMessage("Entre ton e-mail et un mot de passe d'au moins 6 caractères.");
+  return;
+ }
+
+ const {data,error} = await supabaseClient.auth.signUp({
+  email,
+  password,
+  options:{
+   emailRedirectTo: window.location.origin +
+    window.location.pathname
+  }
+ });
+
+ if(error){
+  showMessage(error.message);
+ }else{
+  showMessage("Inscription réussie ! Vérifie ton e-mail si une confirmation est demandée.");
+ }
+}
+
+async function login(){
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
+
+ const {data,error} = await supabaseClient.auth.signInWithPassword({
+  email,
+  password
+ });
+
+ if(error){
+  showMessage(error.message);
+ }else{
+  showMessage("Connexion réussie !");
+  updateProfile(data.user);
+ }
+}
+
+async function forgotPassword(){
+ const email = document.getElementById("email").value.trim();
+
+ if(!email){
+  showMessage("Entre d'abord ton adresse e-mail.");
+  return;
+ }
+
+ const {error} = await supabaseClient.auth.resetPasswordForEmail(
+  email,
+  {
+   redirectTo: window.location.origin +
+    window.location.pathname
+  }
+ );
+
+ showMessage(error ? error.message :
+  "Un lien de réinitialisation a été envoyé si cette adresse existe.");
+}
+
+async function logout(){
+ await supabaseClient.auth.signOut();
+ document.getElementById("auth").classList.remove("hidden");
+ document.getElementById("profile").classList.add("hidden");
+ showMessage("Tu es déconnecté.");
+}
+
+function updateProfile(user){
+ if(!user)return;
+
+ document.getElementById("auth").classList.add("hidden");
+ document.getElementById("profile").classList.remove("hidden");
+ document.getElementById("userEmail").textContent = user.email;
+}
+
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+ if(session){
+  updateProfile(session.user);
+ }
+});
+
+supabaseClient.auth.getSession().then(({data})=>{
+ if(data.session){
+  updateProfile(data.session.user);
+ }
+});
+</script>
+
+</body>
+</html>
